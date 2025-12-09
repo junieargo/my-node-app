@@ -1,0 +1,15 @@
+<% layout('layout') %>
+<h1>New Purchase</h1>
+<form method="post" action="/purchases" class="card">
+  <label>Product</label>
+  <select name="product_id" required>
+    <% products.forEach(p => { %>
+      <option value="<%= p.id %>"><%= p.name %> — <%= priceToText(p.price_cents) %> — stock <%= p.stock %></option>
+    <% }) %>
+  </select>
+
+  <label>Quantity</label>
+  <input type="number" name="quantity" value="1" min="1" required />
+
+  <button type="submit">Create Purchase</button>
+</form>

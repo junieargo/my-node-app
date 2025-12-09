@@ -1,0 +1,13 @@
+<% layout('layout') %>
+<h1>Chatbot</h1>
+<div class="chat">
+  <% messages.forEach(m => { %>
+    <div class="<%= m.role %>">
+      <strong><%= m.role %>:</strong> <%= m.content %>
+    </div>
+  <% }) %>
+</div>
+<form method="post" action="/chat" class="chat-form">
+  <input type="text" name="message" placeholder="Ask something..." required />
+  <button type="submit">Send</button>
+</form>

@@ -1,0 +1,25 @@
+<% layout('layout') %>
+<h1>Purchases</h1>
+<table>
+  <thead><tr><th>ID</th><th>Status</th><th>Total</th><th>Created</th><th>Action</th></tr></thead>
+  <tbody>
+  <% purchases.forEach(o => { %>
+    <tr>
+      <td>#<%= o.id %></td>
+      <td><%= o.status %></td>
+      <td><%= priceToText(o.total_cents) %></td>
+      <td><%= o.created_at %></td>
+      <td>
+        <% if (o.status !== 'CANCELED') { %>
+          <form method="post" action="/purchases/<%= o.id %>/cancel" class="inline">
+            <button type="submit">Cancel</button>
+          </form>
+        <% } else { %>
+          -
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<p><a class="btn" href="/purchases/new">+ New Purchase</a></p>

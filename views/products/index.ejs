@@ -1,0 +1,24 @@
+<% layout('layout') %>
+<h1>Products</h1>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Adjust</th></tr>
+  </thead>
+  <tbody>
+  <% products.forEach(p => { %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><%= p.name %></td>
+      <td><%= p.sku %></td>
+      <td><%= priceToText(p.price_cents) %></td>
+      <td><%= p.stock %></td>
+      <td>
+        <form method="post" action="/products/<%= p.id %>/stock" class="inline">
+          <input type="number" name="delta" value="1" />
+          <button type="submit">Apply (+/-)</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
